@@ -16,7 +16,18 @@
 
     <div class="result-body">
       <aside class="filter-panel">
-        <h3>筛选</h3>
+        <div class="filter-header">
+          <h3>筛选</h3>
+          <el-button
+            v-if="hasActiveFilters"
+            type="primary"
+            link
+            size="small"
+            @click="searchStore.clearFlightFilters()"
+          >
+            清空条件
+          </el-button>
+        </div>
 
         <div class="filter-block">
           <h4>价格区间</h4>
@@ -48,6 +59,20 @@
             <el-checkbox label="evening">晚上 18:00-24:00</el-checkbox>
           </el-checkbox-group>
         </div>
+
+        <div class="filter-block">
+          <h4>机型</h4>
+          <el-checkbox-group v-model="searchStore.flightFilters.aircraft">
+            <el-checkbox v-for="type in aircraftTypes" :key="type" :label="type" />
+          </el-checkbox-group>
+        </div>
+
+        <div class="filter-block">
+          <h4>餐食提供</h4>
+          <el-checkbox-group v-model="searchStore.flightFilters.meals">
+            <el-checkbox v-for="meal in mealOptions" :key="meal" :label="meal" />
+          </el-checkbox-group>
+        </div>
       </aside>
 
       <div class="result-list">
@@ -75,7 +100,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useSearchStore } from '../stores/search'
-import { generateFlights, airlines } from '../data/mockFlights'
+import { generateFlights, airlines, aircraftTypes, mealOptions } from '../data/mockFlights'
 import SearchBox from '../components/SearchBox.vue'
 import FlightCard from '../components/FlightCard.vue'
 
@@ -101,6 +126,19 @@ function loadFlights() {
 onMounted(loadFlights)
 watch(() => searchStore.searchParams, loadFlights, { deep: true })
 
+const hasActiveFilters = computed(() => {
+  const f = searchStore.flightFilters
+  return (
+    f.airlines.length > 0 ||
+    f.stops.length > 0 ||
+    f.departTimeRanges.length > 0 ||
+    f.aircraft.length > 0 ||
+    f.meals.length > 0 ||
+    f.priceRange[0] !== 0 ||
+    f.priceRange[1] !== 10000
+  )
+})
+
 const filteredFlights = computed(() => {
   let result = [...flights.value]
   const f = searchStore.flightFilters
@@ -110,6 +148,12 @@ const filteredFlights = computed(() => {
   }
   if (f.stops.length) {
     result = result.filter(item => f.stops.includes(item.stops))
+  }
+  if (f.aircraft.length) {
+    result = result.filter(item => f.aircraft.includes(item.aircraft))
+  }
+  if (f.meals.length) {
+    result = result.filter(item => f.meals.includes(item.meal))
   }
   result = result.filter(item => {
     const p = item.lowestPrice
@@ -170,7 +214,13 @@ const filteredFlights = computed(() => {
   height: fit-content;
   position: sticky;
   top: 80px;
-  h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    h3 { font-size: 16px; font-weight: 700; margin: 0; }
+  }
   .filter-block {
     margin-bottom: 20px;
     padding-bottom: 16px;

@@ -86,6 +86,7 @@ export function generateFlights(fromCity, toCity, date, count = 50) {
       lowestPrice: prices[0].price,
       baggage: randomInt(20, 30) + 'kg',
       aircraft: ['波音737', '空客A320', '波音787', '空客A350'][randomInt(0, 3)],
+      meal: ['正餐', '点心', '饮品', '无餐食'][randomInt(0, 3)],
       onTimeRate: randomInt(80, 99) + '%'
     })
   }
@@ -93,4 +94,7 @@ export function generateFlights(fromCity, toCity, date, count = 50) {
   return flights.sort((a, b) => a.lowestPrice - b.lowestPrice)
 }
 
-export { airlines, airports }
+const aircraftTypes = ['波音737', '空客A320', '波音787', '空客A350']
+const mealOptions = ['正餐', '点心', '饮品', '无餐食']
+
+export { airlines, airports, aircraftTypes, mealOptions }

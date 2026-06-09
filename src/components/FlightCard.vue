@@ -28,6 +28,7 @@
 
       <div class="meta-info">
         <div class="baggage"><el-icon><Suitcase /></el-icon> 托运{{ flight.baggage }}</div>
+        <div class="meal"><el-icon><KnifeFork /></el-icon> {{ flight.meal }}</div>
         <div class="on-time">准点率 {{ flight.onTimeRate }}</div>
       </div>
 

@@ -22,7 +22,9 @@ export const useSearchStore = defineStore('search', () => {
     stops: [],
     departTimeRanges: [],
     arriveTimeRanges: [],
-    priceRange: [0, 10000]
+    priceRange: [0, 10000],
+    aircraft: [],
+    meals: []
   })
 
   const hotelFilters = ref({
@@ -54,8 +56,20 @@ export const useSearchStore = defineStore('search', () => {
     localStorage.removeItem('recentSearches')
   }
 
+  const clearFlightFilters = () => {
+    flightFilters.value = {
+      airlines: [],
+      stops: [],
+      departTimeRanges: [],
+      arriveTimeRanges: [],
+      priceRange: [0, 10000],
+      aircraft: [],
+      meals: []
+    }
+  }
+
   return {
     searchParams, flightFilters, hotelFilters, sortBy, recentSearches,
-    setSearchParams, clearRecentSearches
+    setSearchParams, clearRecentSearches, clearFlightFilters
   }
 })
